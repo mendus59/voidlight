@@ -1,7 +1,7 @@
 # Voidlight
 
 <!-- site-summary:start -->
-<!-- This section is this project's card on https://mendus59.github.io and is copied there daily.
+<!-- This section is this project's card on https://patmendus.com and is copied there daily.
      Keep it true of what's on main: one plain-text summary line (max 160 characters), then 1-6 short bullets.
      See CLAUDE.md ("Site summary"). -->
 An original survivor-style bullet hell for the browser.
@@ -36,7 +36,7 @@ Signing in is optional. Guests keep playing on localStorage exactly as before.
 ### One-time Firebase setup
 1. Go to https://console.firebase.google.com, click **Create a project**, name it (e.g. `voidlight`). Google Analytics is not needed.
 2. **Build > Authentication > Get started > Sign-in method > Google**: enable it, pick a support email, save.
-3. **Authentication > Settings > Authorized domains**: add `mendus59.github.io` (`localhost` is there already, which covers `python3 -m http.server`).
+3. **Authentication > Settings > Authorized domains**: add `patmendus.com` (`localhost` is there already, which covers `python3 -m http.server`).
 4. **Build > Firestore Database > Create database**: pick a location near your players, start in **production mode**.
 5. **Firestore > Rules**: replace the rules with the contents of `firestore.rules` and click **Publish**.
 6. **Project settings (gear) > General > Your apps > Web (`</>`)**: register an app (no Hosting needed), then copy the `firebaseConfig` values into `src/firebase-config.js` and commit. These values are public by design; the rules protect the data.
@@ -44,7 +44,7 @@ Signing in is optional. Guests keep playing on localStorage exactly as before.
 Sign-in works on the GitHub Pages site and on `localhost`. It does not work when opening the HTML file directly (`file://`) or inside the claude.ai artifact, where the game falls back to local saves.
 
 ## Admin panel (`admin.html`)
-https://mendus59.github.io/voidlight/admin.html (or `localhost:8000/admin.html`). Only the Google account `mendus59@gmail.com` can use it: the page shows nothing but a sign-in button until that account signs in, and `firestore.rules` refuse every draft read and every write from any other account.
+https://patmendus.com/voidlight/admin.html (or `localhost:8000/admin.html`). Only the Google account `mendus59@gmail.com` can use it: the page shows nothing but a sign-in button until that account signs in, and `firestore.rules` refuse every draft read and every write from any other account.
 
 * **Progression tab**: which categories are open at the start and the achievement that opens each other one, every item's fusion lock (mastery), and a **progress simulator**: set a pretend save (stats, categories, best level per item, or copy your own save), see which items and fusions that player gets and which achievements are waiting, then **Play with this save** opens the real game (`index.html?testsave`) on that pretend save with your unpublished edits. Progress there stays in the test save and can be loaded back.
 * **Item editor**: a second effect (two-effect items), and the fusion lock. Under the test canvas, **Fuse with** picks a partner and shows the real fusion (the selected item remains).
